@@ -11,6 +11,7 @@ import logging
 import os
 from typing import Optional
 
+from a2wsgi import ASGIMiddleware
 from fastapi import FastAPI, Header, HTTPException, Request
 from aiogram.types import Update
 
@@ -27,6 +28,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 app = FastAPI(title="DNT Elite Webhook Server")
+application = ASGIMiddleware(app)
 
 # These must match the values you pass as `secret_token` to Telegram's
 # setWebhook call, and the secrets you set in the Cloudflare Worker via
