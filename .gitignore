@@ -1,0 +1,20 @@
+# .gitignore — keep secrets and local artifacts out of version control
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+.venv/
+screenshots/
+product_images/
+qr_codes/
+*.jpg
+*.png
+*.jpeg
+node_modules/
+.wrangler/
+tmp_*.py

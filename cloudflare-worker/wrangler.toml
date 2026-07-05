@@ -1,0 +1,14 @@
+name = "telegram-webhook-proxy"
+main = "worker.js"
+compatibility_date = "2026-07-05"
+account_id = "bf167c57fa48e42439a8a6874916b04e"
+workers_dev = true
+
+# Non-secret env vars — replace the backend URL after you deploy the Python backend
+[vars]
+USER_WEBHOOK_TARGET  = "https://goolcream.pythonanywhere.com/user/webhook"
+ADMIN_WEBHOOK_TARGET = "https://goolcream.pythonanywhere.com/admin/webhook"
+
+# Secret vars — set via: wrangler secret put USER_TELEGRAM_SECRET
+# and:                      wrangler secret put ADMIN_TELEGRAM_SECRET
+# These must match the secret_token values you pass when calling setWebhook.
